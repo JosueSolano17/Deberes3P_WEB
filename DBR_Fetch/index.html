@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Operaciones con Fetch</title>
+  <link rel="stylesheet" href="./public/lib/bootstrap-5.3.5-dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background-color: #b5b4a360;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .modal-header {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="container py-5">
+  <h3 class="text-center">Operaciones con Modales y Fetch</h3>
+  <hr>
+
+  <div class="d-grid gap-2 col-6 mx-auto">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSuma">Suma</button>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalTabla">Tabla de Multiplicar</button>
+    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalParImpar">Par o Impar</button>
+    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalEdad">Calcular Edad</button>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modalSuma" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form_suma">
+        <div class="modal-header">
+          <h5 class="modal-title">Suma de dos números</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="number" name="num1" class="form-control mb-2" placeholder="Número 1" required>
+          <input type="number" name="num2" class="form-control mb-2" placeholder="Número 2" required>
+          <div id="resultado_suma" class="text-success text-center mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-primary" type="submit">Calcular</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalTabla" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form_tabla">
+        <div class="modal-header">
+          <h5 class="modal-title">Tabla de multiplicar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="number" name="numero" class="form-control mb-2" placeholder="Número" required>
+          <div id="resultado_tabla" class="text-success text-center mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-success" type="submit">Mostrar tabla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalParImpar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form_parimpar">
+        <div class="modal-header">
+          <h5 class="modal-title">¿Par o impar?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="number" name="numero" class="form-control mb-2" placeholder="Número" required>
+          <div id="resultado_parimpar" class="text-success text-center mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-warning" type="submit">Verificar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalEdad" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form_edad">
+        <div class="modal-header">
+          <h5 class="modal-title">Calcular edad</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="number" name="anio" class="form-control mb-2" placeholder="Año de nacimiento" required>
+          <div id="resultado_edad" class="text-success text-center mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-info" type="submit">Calcular</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function enviarFormulario(idFormulario, urlPHP, idResultado) {
+  var form = document.getElementById(idFormulario);
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var datos = new FormData(form);
+    fetch(urlPHP, {
+      method: "POST",
+      body: datos
+    })
+    .then(function(res) { return res.text(); })
+    .then(function(respuesta) {
+      document.getElementById(idResultado).innerHTML = respuesta;
+      form.reset();
+    })
+    .catch(function(error) {
+      document.getElementById(idResultado).innerHTML = "<span class='text-danger'>Error en la operación.</span>";
+      console.error(error);
+    });
+  });
+}
+
+enviarFormulario("form_suma", "app/suma.php", "resultado_suma");
+enviarFormulario("form_tabla", "app/tabla.php", "resultado_tabla");
+enviarFormulario("form_parimpar", "app/parimpar.php", "resultado_parimpar");
+enviarFormulario("form_edad", "app/edad.php", "resultado_edad");
+</script>
+
+<script src="./public/lib/bootstrap-5.3.5-dist/js/bootstrap.min.js"></script>
+</body>
+</html>
